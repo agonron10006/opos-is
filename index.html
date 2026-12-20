@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>OPOS I+S</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="OPOS I+S"><meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>body{margin:0;font:17px system-ui,-apple-system,sans-serif;background:#f0fdfa;color:#134e4a;display:grid;place-items:center;min-height:100vh}
+form{background:#fff;padding:28px;border-radius:16px;box-shadow:0 6px 30px #0002;width:min(340px,86vw)}h1{font-size:1.25rem;margin:0 0 6px}p{margin:0 0 16px;color:#475569;font-size:.95rem}
+input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #94a3b8}button{margin-top:12px;background:#0f766e;color:#fff;border:0;font-weight:700}
+#e{color:#b91c1c;font-size:.9rem;min-height:1.2em;margin-top:10px}</style></head>
+<body><form id="f" hidden><h1>OPOS Imagen y Sonido</h1><p>Material de uso personal. Escribe la contraseña (solo la primera vez).</p>
+<input id="p" type="password" autocomplete="current-password" placeholder="Contraseña" autofocus><button>Abrir</button><div id="e"></div></form>
+<script>
+const IT=250000;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function abrir(raw){const buf=new Uint8Array(await (await fetch('libro.bin',{cache:'no-cache'}).catch(()=>caches.match('libro.bin'))).arrayBuffer());
+ const salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);let key;
+ if(raw){key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}else{
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('p').value),'PBKDF2',false,['deriveBits']);
+  raw=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:IT,hash:'SHA-256'},base,256);key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
+ const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct));
+ localStorage.setItem('opos-k:'+b64(salt),b64(raw));document.open();document.write(html);document.close();}
+(async()=>{try{const r=await fetch('libro.bin',{method:'HEAD'}).catch(()=>null);const keys=Object.keys(localStorage).filter(k=>k.startsWith('opos-k:'));
+ for(const k of keys){try{await abrir(ub64(localStorage.getItem(k)));return}catch(e){localStorage.removeItem(k)}}}catch(e){}
+ const f=document.getElementById('f');f.hidden=false;f.onsubmit=async ev=>{ev.preventDefault();document.getElementById('e').textContent='Abriendo…';
+ try{await abrir()}catch(e){document.getElementById('e').textContent='Contraseña incorrecta.'}};})();
+</script></body></html>

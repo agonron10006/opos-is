@@ -15,7 +15,7 @@ input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-r
 <input id="p" type="password" autocomplete="current-password" placeholder="Contraseña"><button>Abrir</button><div id="e"></div></form>
 <div id="m" class="box" hidden><h1>OPOS Imagen y Sonido</h1><p>Elige un volumen. Cada uno guarda su propio progreso.</p><div id="l"></div></div>
 <script>
-const IT=250000,SALT='dM/854+FUifuC97+S6BIFQ==',VOLS=[{"id": "v1", "m": "MmyNPbZd9ipjAzj8L7S0iOtnyawilcIIKfAytUEgHJyoIdETJDQrRWku4QzIEuoeLtaRNXkjr1Tsh35iWje+odai5r48KrNAaS/ongxJ1b2cDzKxr97XACzrcCfCIFKOhSO4wmIrh17dZYFWwjE5ldoMh3gAFsuuNAzRor5k+Sh630/oDvvvXkCbv4KBO7YVf/9+TB2P+lCfAtYCIQ=="}, {"id": "v2", "m": "Qx9DIrCcz7k06zhip3YBBmOwY1O6WOk8dGHy6QOvR5MKqiLq4qwtWFhEQ6JlwzmIX5XwRxvWvBpwSzHpLJZSaCd8D+PD0oEV3qjchamQ5iI95r74ADFSiIEdr/EGE2EjzpOd4LqeARB6FNm1HfHnr4XJyWYr//8EDaI77tnN2eCfuuZ7BtA1T5w3OcKoTv7PmzcVJp+wBqUYlbKCmoNKPjSesF2OsqYZs3eSP0p0eQ=="}];
+const IT=250000,SALT='dM/854+FUifuC97+S6BIFQ==',VOLS=[{"id": "v1", "m": "0/Azezz3gXCOUvSzUwYQJsWZfTE+Vtv8IgyWRkHSjWAPiMsGPSkzcDYrVZOrRJlXqaPl9OvGIlk28zpDL33Ehl7VmI8RLiUvV/X4hN/61CiNy9W8ztFs4En7SrYACXoslYfaAahR3FuKkPiXM1FuiNRV93uGem/ddSwYsXEtIGM3r/eoWG/0AtTflW8FswEUZ5TiL7fpVy5g3nQbBQ=="}, {"id": "v2", "m": "nO4QhPgDygU19sPF6sgIfG022drL5hUxz7zPC2Fo1YzdupsZhBczFf6FS5OTNI4btGTZWFf8HDGCjgu1yKfkPONFrS0unO2s4GzDjnMBA4Z7I7ZyzzDscziY/RB5HR6rettvhUs/jfh+8txBW7ndXosIM2qk66t9ltNFgJHChhmKcOmGwgRUvw2zi0ET3ToV40xPmSNQzQfbVx6VRid/EKwVPRIr2ydBJ04j+bb/lA=="}];
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),KK='opos-k:'+SALT;
 const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);

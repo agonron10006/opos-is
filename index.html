@@ -15,7 +15,7 @@ input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-r
 <input id="p" type="password" autocomplete="current-password" placeholder="Contraseña"><button>Abrir</button><div id="e"></div></form>
 <div id="m" class="box" hidden><h1>OPOS Imagen y Sonido</h1><p>Elige un volumen. Cada uno guarda su propio progreso.</p><div id="l"></div></div>
 <script>
-const IT=250000,SALT='dM/854+FUifuC97+S6BIFQ==',VOLS=[{"id": "v1", "m": "hoiizvC2LYp6v8tLDe1VjqrD+McirSw2woGLlHGN237S9D4gWUc8bcmSF/rkIUafehxlUY/jOgf6xBBlmDdzURuhJImkxBn1nujuNh0y7cp7j2nLBnLXMGcbQhI4RtFOX3iKpI9WptjGlEUpzfD/0jjA4rlY9xM5SxkXUreF68W6ALfLjkmbMKeRdnszocoRf1Np3oT+avbvNpFdGQ=="}];
+const IT=250000,SALT='dM/854+FUifuC97+S6BIFQ==',VOLS=[{"id": "v1", "m": "MmyNPbZd9ipjAzj8L7S0iOtnyawilcIIKfAytUEgHJyoIdETJDQrRWku4QzIEuoeLtaRNXkjr1Tsh35iWje+odai5r48KrNAaS/ongxJ1b2cDzKxr97XACzrcCfCIFKOhSO4wmIrh17dZYFWwjE5ldoMh3gAFsuuNAzRor5k+Sh630/oDvvvXkCbv4KBO7YVf/9+TB2P+lCfAtYCIQ=="}, {"id": "v2", "m": "Qx9DIrCcz7k06zhip3YBBmOwY1O6WOk8dGHy6QOvR5MKqiLq4qwtWFhEQ6JlwzmIX5XwRxvWvBpwSzHpLJZSaCd8D+PD0oEV3qjchamQ5iI95r74ADFSiIEdr/EGE2EjzpOd4LqeARB6FNm1HfHnr4XJyWYr//8EDaI77tnN2eCfuuZ7BtA1T5w3OcKoTv7PmzcVJp+wBqUYlbKCmoNKPjSesF2OsqYZs3eSP0p0eQ=="}];
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),KK='opos-k:'+SALT;
 const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);

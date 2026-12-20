@@ -10,21 +10,45 @@
 .box{background:#fff;padding:26px;border-radius:18px;box-shadow:0 6px 30px #0002;width:min(380px,88vw)}h1{font-size:1.3rem;margin:0 0 6px}p{margin:0 0 16px;color:#475569;font-size:.95rem}
 input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #94a3b8}form button{margin-top:12px;background:#0f766e;color:#fff;border:0;font-weight:700}
 #e{color:#b91c1c;font-size:.9rem;min-height:1.2em;margin-top:10px}
+.hoy{background:#0f766e;color:#fff;border-radius:16px;padding:16px;margin:6px 0 14px}.hoy .k{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.hoy b{display:block;font-size:1.12rem;margin:4px 0 2px}.hoy span{font-size:.9rem;opacity:.9}
+.hoy .bt{display:flex;gap:8px;margin-top:12px}.hoy button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px;flex:1;cursor:pointer}.hoy .ab{background:#fff;color:#0f766e}.hoy .ck{background:#f59e0b;color:#1c1917}.hoy .ck[disabled]{background:#99f6e4;color:#134e4a}
+.rac{font-size:.95rem;font-weight:700;color:#b45309;margin:0 0 6px}details{margin:4px 0 8px}summary{cursor:pointer;color:#0f766e;font-weight:700;font-size:.95rem}.it{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;font:inherit;font-size:.92rem;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-top:6px;cursor:pointer;color:#134e4a}
 .vol{display:block;text-align:left;background:#f0fdfa;border:1px solid #99f6e4;margin-top:12px;padding:14px 16px;cursor:pointer;color:#134e4a}.vol b{display:block;font-size:1.05rem}.vol span{font-size:.88rem;color:#475569}</style></head>
 <body><form id="f" class="box" hidden><h1>OPOS Imagen y Sonido</h1><p>Material de uso personal. Escribe la contraseña (solo la primera vez).</p>
 <input id="p" type="password" autocomplete="current-password" placeholder="Contraseña"><button>Abrir</button><div id="e"></div></form>
-<div id="m" class="box" hidden><h1>OPOS Imagen y Sonido</h1><p>Elige un volumen. Cada uno guarda su propio progreso.</p><div id="l"></div></div>
+<div id="m" class="box" hidden><h1>OPOS Imagen y Sonido</h1><p class="rac" id="rac"></p><div id="hoy"></div><div id="dl"></div><p>Elige un volumen. Cada uno guarda su propio progreso.</p><div id="l"></div></div>
 <script>
-const IT=250000,SALT='dM/854+FUifuC97+S6BIFQ==',VOLS=[{"id": "v1", "m": "O9zb/E26Obp6fJwYCJKAy36d4VPBHmobYz+kp6hfC+7/2GrIEIATWFOXPr5j7N9xLWmyZjUiJ37l2lvYVyZkxbJiCXI+udd5fZGrOW6zTNmQZ8/9U1Ux17uw24ByYpJtG/UrmI9PfDHrdllUJeHm3a1r1cuHjCw5bD0F6Isng/WL2z1H58NG3XHpTb2CWXb3QWkg4MOHH00nGiW8Yg=="}, {"id": "v2", "m": "C1IdlHpYmIWQFA0wUsEFo+wLFz+nAMX4C+vHtonvlf+VXYCJsGpHsexTF9honUU18/2zBC8SktwSQdrgHUnPSL3+0SXo17THXbh/h3cZL0uFCN7UjwWyfaUf6Xbn6SQXXbFMurYutpZRnN65mjMousWi3E/RAaQvCn1Nek/sWuziPPmlj5ggLqQltxlTk8zU7SDFXj2wj9N9tEDhviCRoimdVBRSrsIlYh+e7s2KYA=="}, {"id": "v3", "m": "gVafrCw/unYOm4DcC+kGwEv3Spqh9LvMu0hSfjOEe+XK+D6jOb6kpQwQgmw90raLTvBNHdVDnPbEuzODrzhUQiOB7h8A8vjT+Fibj0dQPUhlrF4jb90PjshzgrERo2CWOloOSaPNG+AaOXST+tTAHtWyVjX6M/Bzyo8e8n0+sU7H3IJrC2tkD7PmMHIdrreeplwvQkOHkGUszp7CjOAZrYGJE0d/z5OEs36YIMZm8+E0sUvvpQtdbSnc70GKwtL8RyM="}];
+const IT=250000,SALT='dM/854+FUifuC97+S6BIFQ==',VOLS=[{"id": "v1", "m": "bVO2JavtWzNeQuTyzjHJM8i6VqjMHAItKEfHC+6pQT7/7KELTtKP6bIlaMtGFjWnQKY/+UmEfHoSWydtMxKkn1K/9gRnDJYpjmHQ2dM6HtDXdqT/x4OSEBQdj2dgDjQ8QEEgwniBJRYHpXbzL/hgaswPwGCPU/ppWSl5X/38rVJkWmYaecXS0u/hMX3zwvr4L+jBXvHFxaEMxxbdQCLDQtghfkY8qQ=="}, {"id": "v2", "m": "XruCo0WSZeoV3aWKe12x6ErlUerzJXWVZ+e+6C/fDx4Y/gEcz+h3JRcSOtJRBjiJJz9VRR5hqGdGvfLTuRvuJt+H5YqOABw7mO0lR7SW0vMpIpbIj9ndu5TE7dLEuS46hZ3nqo5g3VrqrTL7iiCB05/sGfFyC2cmDoC+D0z4E9iBvXcnUC7VnWcsZMJ9AJWB4q47sFSQ9Zcx4+ujW0xQ9xlJCGeNuUisKiPNWh9rZKxQNH5ewSTglg=="}, {"id": "v3", "m": "pTeoFW2alyWlKWE6uSKqfHf25TGgVbgdYgeACMGrMILOPs3nV276j0g+lp7PAMR6ZDEkAw4y6fuRIRene57paJzFqu8ATXPywdXl43/Ncr3Rmh88P/t89QSdFZa/Tubd3NnYTscXAv+LTkzeA9O893YDle3Vnm02oaHeDAP1LBPKhfM9Z+gS5WRXli5yTYpXN8mBEkPn+2gdzSqd2TVn/9BCS0QP1z45SOsDwo1WO6zpCa6CNW5TfZFHVSME4uBQuzZqQYppnv/0RsM="}],DIA=[{"id": "d01", "m": "Q/BtRaMpxNc0VIqq5eQbFx89V0CW9fyQvu1/oWg/XrcAhzpEHrqYKu6GuU+PxMCO7nr9XKo0/IMl0wTr78KIL5Qo0Dj4NlzXhKyNCZvJe9h11qx4MRKyBZfnDlh5bQ9anMTdLF2hVkK/CouWmVJ7Zam3pWReq1le7tC4fgQR2ToEuwGAPalRzk6dij1V5OEUVxwTOQtId4k9HB9id0sAq+KfFdvojJ+UNLuj8dwtvTCoC8f3sOxp7fn7MJA/IQ+Vl98gNTQ="}, {"id": "d02", "m": "+195Edu4grS8t4yfSWFr3uVHIJqN+sUTKUIHyp+zd2kWZyK9VVLoCOxcXEIdvncW08B7e5ovXaeCArbnGzBcfm8//IF9+oe0voiOuVMUh8ozA6xo/akrBpecpRLAPHDlFYSGv0O2skGzKcWsjD50k8OxgFehCkFr1stXaZ+nml9oeF46tlR8Gb/Ta59yntmG1+MrgSuKKMRrGlb2Fbu5ugiju/d9UMc9l9gG0uJAa3iR3GyXfsjJiRYvRfmW+4r5V3OaXdwzcjI6OeO2AkebRLxbmjmpCqESrwzIXw=="}];
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),KK='opos-k:'+SALT;
 const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
 const dec=async(k,u8)=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8.slice(0,12)},k,u8.slice(12)));
+const DK='opos-diario',hoyS=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const est=()=>JSON.parse(localStorage.getItem(DK)||'{"hechos":{},"dias":[]}');
+function racha(s){const set=new Set(s.dias);const d=new Date();if(!set.has(hoyS()))d.setDate(d.getDate()-1);let n=0;
+ for(;;){const x=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!set.has(x))break;n++;d.setDate(d.getDate()-1)}return n}
+const ICO={audio:'🎧',animacion:'🎬'};
 async function menu(k){const l=document.getElementById('l');l.innerHTML='';
  for(const v of VOLS){const m=JSON.parse(await dec(k,ub64(v.m)));const b=document.createElement('button');b.className='vol';b.innerHTML='<b></b><span></span>';
   b.querySelector('b').textContent=m.t;b.querySelector('span').textContent=m.s;b.onclick=()=>abrir(k,v.id,b);l.append(b)}
+ const items=[];for(const v of DIA){items.push(Object.assign({id:v.id},JSON.parse(await dec(k,ub64(v.m)))))}
+ const s=est(),hoy=hoyS(),hecho=s.dias.includes(hoy),n=racha(s);
+ document.getElementById('rac').textContent=n?('🔥 Racha: '+n+(n===1?' día':' días')):'Empieza hoy tu racha diaria';
+ const box=document.getElementById('hoy'),dl=document.getElementById('dl');box.innerHTML='';dl.innerHTML='';
+ if(items.length){const pend=items.filter(x=>!s.hechos[x.id]);const deHoy=items.find(x=>s.hechos[x.id]===hoy);const it=hecho?(deHoy||pend[0]):pend[0];
+  const c=document.createElement('div');c.className='hoy';
+  c.innerHTML='<div class="k"></div><b></b><span></span><div class="bt"><button class="ab">Abrir</button><button class="ck"></button></div>';
+  c.querySelector('.k').textContent=hecho?'✓ Hoy ya has cumplido':'Hoy toca';
+  if(it){c.querySelector('b').textContent=(ICO[it.k]||'')+' '+it.t;c.querySelector('span').textContent=it.s;c.querySelector('.ab').onclick=e=>abrir(k,it.id,e.target)}
+  else{c.querySelector('b').textContent='¡Has hecho todas las sesiones!';c.querySelector('span').textContent='Repasa unas tarjetas del libro mientras preparo más.';c.querySelector('.ab').remove()}
+  const ck=c.querySelector('.ck');ck.textContent=hecho?'Hecho ✓':'✓ Marcar hecho';ck.disabled=hecho;
+  ck.onclick=()=>{const s2=est();if(it)s2.hechos[it.id]=hoy;if(!s2.dias.includes(hoy))s2.dias.push(hoy);localStorage.setItem(DK,JSON.stringify(s2));menu(k)};
+  box.append(c);
+  const det=document.createElement('details');det.innerHTML='<summary>Todas las sesiones ('+items.filter(x=>s.hechos[x.id]).length+'/'+items.length+' hechas)</summary>';
+  for(const x of items){const b=document.createElement('button');b.className='it';b.innerHTML='<span></span><span></span>';b.children[0].textContent=(ICO[x.k]||'')+' '+x.t;b.children[1].textContent=s.hechos[x.id]?'✓':'';b.onclick=()=>abrir(k,x.id,b.children[0]);det.append(b)}
+  dl.append(det)}
  document.getElementById('f').hidden=true;document.getElementById('m').hidden=false;}
-async function abrir(k,id,b){b.querySelector('span').textContent='Abriendo…';
+async function abrir(k,id,b){(b.querySelector('span')||b).textContent='Abriendo…';
  const r=await fetch(id+'.bin').catch(()=>caches.match(id+'.bin'));const html=await dec(k,new Uint8Array(await r.arrayBuffer()));
  document.open();document.write(html);document.close();}
 (async()=>{const s=localStorage.getItem(KK);

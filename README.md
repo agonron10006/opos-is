@@ -1,3 +1,3 @@
 # OPOS I+S
 
-App de estudio personal. El contenido está cifrado.
+App de estudio personal con volúmenes, sesiones diarias y entrenador. El contenido está cifrado.
